@@ -178,6 +178,10 @@ const FACTS = [1, 2, 3, 4] as const;
         <li><a href="https://i18n.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.i18n') }}</a></li>
         <li><a href="https://table.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.table') }}</a></li>
         <li><a href="https://socket.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.socket') }}</a></li>
+        <li><a href="https://virtual.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.virtual') }}</a></li>
+        <li><a href="https://motion.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.motion') }}</a></li>
+        <li><a href="https://dnd.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.dnd') }}</a></li>
+        <li><a href="https://use.vibejs.org" class="underline underline-offset-4">{{ t('home.ecosystem.use') }}</a></li>
         <li><a href="https://github.com/orgs/vibejs/repositories" class="underline underline-offset-4">{{ t('home.ecosystem.more') }}</a></li>
       </ul>
       <RouterLink :to="lp('/v0/ecosystem')" class="mt-6 inline-block text-sm font-medium underline underline-offset-4">
