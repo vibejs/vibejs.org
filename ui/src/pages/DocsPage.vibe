@@ -5,6 +5,7 @@ import { contentPath, findPage, isTranslated, loadPage, pageTitle, sidebar } fro
 import { locale, localePath, splitLocale, t, th } from '../i18n.ts';
 import type { MessageKey } from '../messages.ts';
 
+// prerender.ts repeats the outer elements of this template: change both, or pages jump on load.
 const route = useRoute();
 const router = useRouter();
 const menu = useTemplateRef<HTMLDialogElement>('menu');

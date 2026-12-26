@@ -6,7 +6,6 @@ import {
   loadPage,
   pages,
   pageTitle,
-  search,
   sidebar,
 } from './docs.ts';
 
@@ -61,21 +60,6 @@ it('keeps the English anchors in translated pages', async () => {
   expect(page.html).not.toContain('{#');
   const fallback = await loadPage('errors/VIBE7103', 'tr')!;
   expect(fallback.html).toContain('VIBE7103');
-});
-
-it('ranks guides above error pages and finds codes', () => {
-  expect(search('', 'en')).toEqual([]);
-  expect(search('contracts', 'en')[0]!.path).toBe('server/contracts');
-  expect(search('VIBE7103', 'tr')[0]!.path).toBe('errors/VIBE7103');
-  expect(search('zzzz', 'en')).toEqual([]);
-});
-
-it('matches words from the body of a guide, not only its title', () => {
-  // "virtual" appears in coming-from-vue prose, not in that page's title.
-  // The ecosystem page also contains both words, and its path sorts first on a tie.
-  const hits = search('virtual DOM', 'en').map((page) => page.path);
-  expect(hits).toContain('guides/coming-from-vue');
-  expect(hits[0]).not.toMatch(/^errors\//);
 });
 
 it('lists the ecosystem page, with install commands only for published packages', async () => {

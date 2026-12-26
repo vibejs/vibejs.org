@@ -25,6 +25,8 @@ const en = {
   'search.placeholder': 'Search pages, commands and VIBE codes',
   'search.results': 'Results',
   'search.noMatch': 'No page matches “{query}”.',
+  'search.loading': 'Loading the search index…',
+  'search.failed': 'Search could not load. Check your connection, then reload the page.',
   'search.hint': 'Try <code>check</code>, <code>contracts</code> or <code>VIBE7101</code>.',
 
   'home.badge': 'v0.1 is on npm',
@@ -219,6 +221,8 @@ const tr: Messages = {
   'search.placeholder': 'Sayfa, komut ya da VIBE kodu ara',
   'search.results': 'Sonuçlar',
   'search.noMatch': '“{query}” için sonuç yok.',
+  'search.loading': 'Arama dizini yükleniyor…',
+  'search.failed': 'Arama yüklenemedi. Bağlantını kontrol edip sayfayı yenile.',
   'search.hint':
     '<code>check</code>, <code>contracts</code> ya da <code>VIBE7101</code> yazmayı dene.',
 
@@ -410,6 +414,8 @@ const ar: Messages = {
   'search.placeholder': 'ابحث عن صفحة أو أمر أو رمز VIBE',
   'search.results': 'النتائج',
   'search.noMatch': 'لا نتائج لـ «{query}».',
+  'search.loading': 'جارٍ تحميل فهرس البحث…',
+  'search.failed': 'تعذّر تحميل البحث. تحقّق من اتصالك ثم أعد تحميل الصفحة.',
   'search.hint': 'جرّب <code>check</code> أو <code>contracts</code> أو <code>VIBE7101</code>.',
 
   'home.badge': 'الإصدار 0.1 متاح على npm',

@@ -1,8 +1,26 @@
 import { contentPath, findPage, pageTitle } from './docs.ts';
 import { localePath, splitLocale, t, type Locale } from './i18n.ts';
+import { MESSAGES } from './messages.ts';
 
 const ORIGIN = 'https://vibejs.org';
 const OG_IMAGE = `${ORIGIN}/og.png`;
+
+/** The document title of a URL path, in the locale of its prefix. */
+export function titleOf(fullPath: string): string {
+  const { locale, path } = splitLocale(fullPath.split(/[?#]/)[0]!);
+  const messages = { ...MESSAGES.en, ...MESSAGES[locale] } as Record<
+    keyof typeof MESSAGES.en,
+    string
+  >;
+  const SITE = 'vibe.js';
+  if (path.startsWith('/tutorial')) return `${messages['title.tutorial']} | ${SITE}`;
+  if (path === '/') return messages['title.home'];
+  if (!path.startsWith('/v0')) return `${messages['title.notFound']} | ${SITE}`;
+  const docsPath = contentPath(path.slice(3).split('/'));
+  if (docsPath === 'index') return `${messages['title.docs']} | ${SITE}`;
+  const title = pageTitle(docsPath, locale);
+  return title ? `${title} | ${SITE}` : `${messages['title.notFound']} | ${SITE}`;
+}
 
 function ensureMeta(attr: 'name' | 'property', key: string): HTMLMetaElement {
   const selector = `meta[${attr}="${key}"]`;

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite ui",
-    "build": "node scripts/sitemap.ts && vite build ui",
+    "build": "node scripts/sitemap.ts && vite build ui && node scripts/prerender.ts",
     "preview": "vite preview ui",
     "check": "vibejs check",
     "sitemap": "node scripts/sitemap.ts",
