@@ -94,7 +94,7 @@ pnpm add -D @usevibejs/compiler @usevibejs/language-tools vite
 
 ### [@usevibejs/virtual](https://github.com/vibejs/vibevirtual)
 
-Native, headless virtualization for vibe.js, powered by TanStack Virtual Core 3.19.8.
+Native, headless virtualization for vibe.js, powered by TanStack Virtual Core 3.19.8 ([docs](https://virtual.vibejs.org)).
 
 ```sh
 pnpm add @usevibejs/virtual @usevibejs/ui
@@ -102,7 +102,7 @@ pnpm add @usevibejs/virtual @usevibejs/ui
 
 ### [@usevibejs/motion](https://github.com/vibejs/vibemotion)
 
-Animations, springs, gestures, scroll, layout and presence for vibe.js, powered by Motion.
+Animations, springs, gestures, scroll, layout and presence for vibe.js, powered by Motion ([docs](https://motion.vibejs.org)).
 
 ```sh
 pnpm add @usevibejs/motion @usevibejs/ui
@@ -110,7 +110,7 @@ pnpm add @usevibejs/motion @usevibejs/ui
 
 ### [@usevibejs/dnd](https://github.com/vibejs/vibednd)
 
-A headless, native vibe.js integration for modern dnd-kit DOM.
+A headless, native vibe.js integration for modern dnd-kit DOM ([docs](https://dnd.vibejs.org)).
 
 ```sh
 pnpm add @usevibejs/dnd @usevibejs/ui
@@ -134,7 +134,7 @@ pnpm add @usevibejs/socket @usevibejs/ui valibot
 
 ### [@usevibejs/use](https://github.com/vibejs/vibeuse)
 
-`@usevibejs/use` provides 42 native, typed composables for vibe.js: local reactivity, browser APIs, storage, elements, sensors and scheduling.
+`@usevibejs/use` provides 42 native, typed composables for vibe.js: local reactivity, browser APIs, storage, elements, sensors and scheduling ([docs](https://use.vibejs.org)).
 
 ```sh
 pnpm add @usevibejs/use @usevibejs/ui@^0.1.0
