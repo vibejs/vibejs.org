@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from 'vitest';
 import { applyLocale } from './i18n.ts';
-import { applyRouteMeta } from './meta.ts';
+import { applyRouteMeta, titleOf } from './meta.ts';
 
 afterEach(() => {
   applyLocale('en');
@@ -57,4 +57,13 @@ it('falls back for unknown docs paths', () => {
   expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
     'documentation',
   );
+});
+
+it('titles the home page, docs pages and missing pages', () => {
+  expect(titleOf('/')).toBe('vibe.js: if it compiles, both sides agree');
+  expect(titleOf('/v0/')).toBe('Docs | vibe.js');
+  expect(titleOf('/tutorial/forms')).toBe('Learn in the browser | vibe.js');
+  expect(titleOf('/v0/ui/routing#routes')).toBe('Routing | vibe.js');
+  expect(titleOf('/v0/nope')).toBe('Page not found | vibe.js');
+  expect(titleOf('/nope')).toBe('Page not found | vibe.js');
 });

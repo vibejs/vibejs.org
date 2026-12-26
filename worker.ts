@@ -1,4 +1,4 @@
-// Serves the built SPA and redirects www → apex so share links and crawlers share one host.
+// Serves the built site and redirects www → apex so share links and crawlers share one host.
 export default {
   async fetch(request: Request, env: { ASSETS: Fetcher }): Promise<Response> {
     const url = new URL(request.url);

@@ -1,9 +1,10 @@
 import { createApp, isVibeError } from '@usevibejs/ui';
 import { createRouter, createWebHistory, type RouterScrollBehavior } from '@usevibejs/ui/router';
 import App from './App.vibe';
+import { contentPath, loadPage } from './docs.ts';
 import { applyLocale, localePath, preferredLocale, splitLocale, t } from './i18n.ts';
-import { applyRouteMeta } from './meta.ts';
-import { routes, titleOf } from './routes.ts';
+import { applyRouteMeta, titleOf } from './meta.ts';
+import { routes } from './routes.ts';
 import './styles.css';
 
 // Honor an explicit language-picker choice on English URLs. Do not sniff the browser language:
@@ -20,9 +21,11 @@ if (splitLocale(location.pathname).locale === 'en') {
 }
 
 // Typed on its own: inline, its parameters would depend on the router type being declared.
-const scrollBehavior: RouterScrollBehavior = (to, _from, saved) => {
+const scrollBehavior: RouterScrollBehavior = (to, from, saved) => {
   if (saved) return saved;
   if (to.hash) return { el: to.hash };
+  // The first page is on screen before the app starts, and may be scrolled already.
+  if (from.matched.length === 0) return undefined;
   return { top: 0 };
 };
 
@@ -61,4 +64,14 @@ router.onError((error, to) => {
   if (isVibeError(error, 'VIBE7109')) window.location.assign(to.fullPath);
 });
 
-createApp(App).use(router).mount('#app');
+const app = createApp(App).use(router);
+const mount = () => app.mount('#app');
+if (document.querySelector('#app')!.childElementCount === 0) mount();
+else {
+  // A prerendered page stays on screen until the app can draw the same content in one step.
+  const { locale, path } = splitLocale(location.pathname);
+  const page = path.startsWith('/v0')
+    ? loadPage(contentPath(path.slice(3).split('/')), locale)
+    : undefined;
+  void Promise.allSettled([router.isReady(), page]).then(mount);
+}

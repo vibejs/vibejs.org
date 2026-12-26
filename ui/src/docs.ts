@@ -43,31 +43,9 @@ const titles = import.meta.glob<string>(['../../content/tr/**/*.md', '../../cont
   import: 'default',
   eager: true,
 });
-// Raw Markdown for search: titles alone miss contract prose and CLI wording.
-const rawMarkdown = import.meta.glob<string>('../../content/**/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-const file = (path: string, locale: Locale) =>
+/** The Markdown file of a page in a locale, as the globs name it. */
+export const file = (path: string, locale: Locale) =>
   locale === 'en' ? `../../content/${path}.md` : `../../content/${locale}/${path}.md`;
-
-/** Strips Markdown noise so search matches the words a reader would see. */
-function searchable(markdown: string): string {
-  return markdown
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`[^`]+`/g, ' ')
-    .replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
-    .replace(/\[[^\]]*]\(([^)]*)\)/g, ' $1 ')
-    .replace(/\{#[\w-]+\}/g, ' ')
-    .replace(/[#>*_-]+/g, ' ')
-    .toLowerCase();
-}
-
-const bodies = new Map<string, string>();
-for (const [key, text] of Object.entries(rawMarkdown)) {
-  bodies.set(key, searchable(text));
-}
 
 /** The content path of a `/v0/...` URL path: `/v0/` is `index`, `/v0/cli/` is `cli/index`. */
 export function contentPath(segments: readonly string[]): string {
@@ -92,9 +70,19 @@ export function pageTitle(path: string, locale: Locale): string | undefined {
   return (locale !== 'en' && titles[file(path, locale)]) || page.title;
 }
 
+// Repeating a finished import() still takes a frame, in which DocsPage would show its skeleton.
+const loads = new Map<string, Promise<DocModule>>();
+
 /** Loads a page's rendered HTML in a locale, or the English page when it has no translation. */
 export function loadPage(path: string, locale: Locale): Promise<DocModule> | undefined {
-  return (modules[file(path, locale)] ?? modules[file(path, 'en')])?.();
+  const name = file(path, isTranslated(path, locale) ? locale : 'en');
+  const load = loads.get(name) ?? modules[name]?.();
+  if (load) {
+    loads.set(name, load);
+    // A failed load is forgotten, so the next visit tries again.
+    load.catch(() => loads.delete(name));
+  }
+  return load;
 }
 
 /** The sidebar groups in a locale; links are site paths under `/v0`, without a locale prefix. */
@@ -114,38 +102,4 @@ export function sidebar(locale: Locale): SidebarGroup[] {
     }
     return { text: group.text, items };
   });
-}
-
-/** Pages whose title, path, description or body matches every word of the query. */
-export function search(query: string, locale: Locale, limit = 12): DocPage[] {
-  // Plain lowercasing: Turkish rules would turn the I of VIBE into a dotless ı.
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [];
-  const score = (page: DocPage): number => {
-    const title = (pageTitle(page.path, locale) ?? page.title).toLowerCase();
-    const body = bodies.get(file(page.path, locale)) ?? bodies.get(file(page.path, 'en')) ?? '';
-    const haystack = `${title} ${page.title.toLowerCase()} ${page.path.toLowerCase()} ${(page.description ?? '').toLowerCase()} ${body}`;
-    if (!words.every((word) => haystack.includes(word))) return 0;
-    const base = words.reduce((sum, word) => {
-      if (title.startsWith(word)) return sum + 3;
-      if (title.includes(word)) return sum + 2;
-      if (
-        page.path.toLowerCase().includes(word) ||
-        (page.description ?? '').toLowerCase().includes(word)
-      )
-        return sum + 1.5;
-      return sum + 1;
-    }, 0);
-    // A guide outranks an error page with the same words, unless the query is the code itself.
-    return page.path.startsWith('errors/') ? base - 0.5 : base;
-  };
-  return pages
-    .map((page) => ({
-      page: { ...page, title: pageTitle(page.path, locale) ?? page.title },
-      score: score(page),
-    }))
-    .filter((hit) => hit.score > 0)
-    .toSorted((a, b) => b.score - a.score || a.page.path.localeCompare(b.page.path))
-    .slice(0, limit)
-    .map((hit) => hit.page);
 }

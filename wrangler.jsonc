@@ -1,5 +1,5 @@
 // Cloudflare Workers static assets: `pnpm build`, then `wrangler deploy`.
-// Unknown paths serve index.html, so the router handles /v0/... on a fresh load.
+// `pnpm build` writes an HTML file for every page; any other path answers 404 with 404.html.
 {
   "name": "vibejs-org",
   "compatibility_date": "2026-10-01",
@@ -15,7 +15,10 @@
   ],
   "assets": {
     "directory": "./ui/dist",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "binding": "ASSETS",
+    // Pages are files now, and a file is served without the Worker unless the Worker comes
+    // first: without this, www.vibejs.org would answer pages instead of redirecting.
+    "run_worker_first": ["/*", "!/assets/*"],
   },
 }
