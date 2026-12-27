@@ -26,7 +26,7 @@ const path = computed(() => contentPath(bare.value.slice(3).split('/')));
 const page = computed(() => findPage(path.value));
 const title = computed(() => pageTitle(path.value, locale.value));
 const englishOnly = computed(() => !!page.value && !isTranslated(path.value, locale.value));
-const { data, loading } = useAsync(async () => {
+const { data, error, loading } = useAsync(async () => {
   const load = loadPage(path.value, locale.value);
   return load ? await load : null;
 });
@@ -191,6 +191,7 @@ function onMenuClick(event: MouseEvent) {
         <div class="bg-muted h-4 w-full animate-pulse rounded"></div>
         <div class="bg-muted h-4 w-5/6 animate-pulse rounded"></div>
       </div>
+      <p v-else-if="error" class="text-muted-foreground py-10" role="alert">{{ t('docs.failed') }}</p>
       <p
         v-if="locale !== 'en' && path === 'index' && data"
         class="bg-muted text-muted-foreground mb-6 max-w-3xl rounded-lg border px-4 py-2.5 text-sm"
@@ -200,7 +201,7 @@ function onMenuClick(event: MouseEvent) {
       <p v-else-if="englishOnly && data" class="bg-muted text-muted-foreground mb-6 max-w-3xl rounded-lg border px-4 py-2.5 text-sm">
         {{ t('docs.englishOnly') }}
       </p>
-      <article v-if="data && !(loading && !data)" ref="article" :dir="englishOnly ? 'ltr' : undefined" class="doc" @click="onArticleClick" v-html="data.html"></article>
+      <article v-if="data && !error" ref="article" :dir="englishOnly ? 'ltr' : undefined" class="doc" @click="onArticleClick" v-html="data.html"></article>
 
       <nav v-if="page && (prev || next)" class="mt-14 grid max-w-3xl grid-cols-2 gap-3" :aria-label="t('docs.prevNext')">
         <RouterLink v-if="prev" :to="lp(prev.link)" class="hover:bg-accent/50 rounded-lg border p-4 text-sm">
