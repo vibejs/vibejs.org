@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import shell from '../index.html?raw';
+import headers from '../public/_headers?raw';
 import sitemap from '../public/sitemap.xml?raw';
 import wrangler from '../../wrangler.jsonc?raw';
 import { contentPath, findPage, pages } from './docs.ts';
@@ -91,6 +92,19 @@ it('links Markdown files for agents, and leaves other links alone', () => {
   ).toBe(`[a](${site}/v0/ui/data.md#cache) [b](${site}/v0/guides/migrating-to-0.2.md)`);
   const other = `[c](${site}/v0/llms-full.txt) [d](${site}/tutorial) [e](https://example.com/v0/x)`;
   expect(linkMarkdown(other)).toBe(other);
+});
+
+it('allows the inline scripts of index.html in the security policy', async () => {
+  const page = new DOMParser().parseFromString(shell, 'text/html');
+  const scripts = [
+    ...[...page.querySelectorAll('script:not([src])')].map((script) => script.textContent),
+    ...[...page.querySelectorAll('[onload]')].map((el) => el.getAttribute('onload')!),
+  ];
+  expect(scripts).toHaveLength(2);
+  for (const script of scripts) {
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(script));
+    expect(headers).toContain(`'sha256-${btoa(String.fromCharCode(...new Uint8Array(hash)))}'`);
+  }
 });
 
 it('draws a not-found page that has links but no address of its own', () => {
