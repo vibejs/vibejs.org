@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useAsync, useTemplateRef, watch } from '@usevibejs/ui';
 import { RouterLink, useRoute, useRouter } from '@usevibejs/ui/router';
-import { contentPath, findPage, isTranslated, loadPage, pageTitle, sidebar } from '../docs.ts';
+import {
+  contentPath,
+  fillValues,
+  findPage,
+  isTranslated,
+  loadPage,
+  pageTitle,
+  sidebar,
+} from '../docs.ts';
 import { locale, localePath, splitLocale, t, th } from '../i18n.ts';
 import type { MessageKey } from '../messages.ts';
 
@@ -9,6 +17,7 @@ import type { MessageKey } from '../messages.ts';
 const route = useRoute();
 const router = useRouter();
 const menu = useTemplateRef<HTMLDialogElement>('menu');
+const article = useTemplateRef<HTMLElement>('article');
 const menuOpen = ref(false);
 
 /** The URL path without its locale prefix: `/tr/v0/ui` is `/v0/ui`. */
@@ -68,9 +77,10 @@ watch(
     menuOpen.value = false;
   },
 );
-// Once a page renders, honor a #hash in the URL that pointed into it.
+// Once a page renders, honor the values and the #hash in the URL that pointed into it.
 watch(data, async () => {
   await nextTick();
+  if (article.value && path.value.startsWith('errors/')) fillValues(article.value, route.query);
   if (route.hash) document.getElementById(decodeURIComponent(route.hash.slice(1)))?.scrollIntoView();
 });
 
@@ -190,7 +200,7 @@ function onMenuClick(event: MouseEvent) {
       <p v-else-if="englishOnly && data" class="bg-muted text-muted-foreground mb-6 max-w-3xl rounded-lg border px-4 py-2.5 text-sm">
         {{ t('docs.englishOnly') }}
       </p>
-      <article v-if="data && !(loading && !data)" :dir="englishOnly ? 'ltr' : undefined" class="doc" @click="onArticleClick" v-html="data.html"></article>
+      <article v-if="data && !(loading && !data)" ref="article" :dir="englishOnly ? 'ltr' : undefined" class="doc" @click="onArticleClick" v-html="data.html"></article>
 
       <nav v-if="page && (prev || next)" class="mt-14 grid max-w-3xl grid-cols-2 gap-3" :aria-label="t('docs.prevNext')">
         <RouterLink v-if="prev" :to="lp(prev.link)" class="hover:bg-accent/50 rounded-lg border p-4 text-sm">

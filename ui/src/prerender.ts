@@ -24,6 +24,15 @@ ${body}`;
 export const fileOf = (address: string): string =>
   address.endsWith('/') ? `${address}index.html` : `${address}.html`;
 
+/** The Markdown file of a docs page, next to its HTML file. */
+export const markdownOf = (address: string): string => fileOf(address).replace(/html$/, 'md');
+
+/** Markdown for coding agents: its links to docs pages lead to their Markdown files. */
+export const linkMarkdown = (text: string): string =>
+  text.replace(/(?<=\(https:\/\/vibejs\.org)\/v0\/[^)#]*(?=[)#])/g, (address) =>
+    address.endsWith('.txt') ? address : markdownOf(address),
+  );
+
 /** Draws a site address: its language, title and meta tags, and the text of a docs page. */
 export async function drawPage(address: string): Promise<void> {
   const { locale, path } = splitLocale(address);
