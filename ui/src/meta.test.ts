@@ -8,8 +8,8 @@ afterEach(() => {
 });
 
 it('writes description, canonical and Open Graph tags for the home page', () => {
-  applyRouteMeta('/', 'vibe.js: if it compiles, both sides agree');
-  expect(document.title).toBe('vibe.js: if it compiles, both sides agree');
+  applyRouteMeta('/', 'vibe.js: if the check passes, both sides agree');
+  expect(document.title).toBe('vibe.js: if the check passes, both sides agree');
   expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
     '@usevibejs',
   );
@@ -60,7 +60,7 @@ it('falls back for unknown docs paths', () => {
 });
 
 it('titles the home page, docs pages and missing pages', () => {
-  expect(titleOf('/')).toBe('vibe.js: if it compiles, both sides agree');
+  expect(titleOf('/')).toBe('vibe.js: if the check passes, both sides agree');
   expect(titleOf('/v0/')).toBe('Docs | vibe.js');
   expect(titleOf('/tutorial/forms')).toBe('Learn in the browser | vibe.js');
   expect(titleOf('/v0/ui/routing#routes')).toBe('Routing | vibe.js');

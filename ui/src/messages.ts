@@ -33,7 +33,7 @@ const en = {
   'home.brand': 'vibe.js',
   'home.identity':
     'npm scope <code>@usevibejs</code>, CLI <code>vibejs</code> — not monday.com Vibe.',
-  'home.title': 'If it compiles, both sides agree.',
+  'home.title': 'If the check passes, both sides agree.',
   'home.lede':
     'vibe.js types the UI and the server from one contract, in one TypeScript package. Rename a field and the compiler points at every place on both sides, templates included.',
   'home.tryIt': 'Learn in the browser',
@@ -184,7 +184,7 @@ const en = {
   'chapter.App': 'App',
   'chapter.Data': 'Data',
 
-  'title.home': 'vibe.js: if it compiles, both sides agree',
+  'title.home': 'vibe.js: if the check passes, both sides agree',
   'title.tutorial': 'Learn in the browser',
   'title.docs': 'Docs',
   'title.notFound': 'Page not found',
@@ -234,7 +234,7 @@ const tr: Messages = {
   'home.brand': 'vibe.js',
   'home.identity':
     'npm scope <code>@usevibejs</code>, CLI <code>vibejs</code> — monday.com Vibe değil.',
-  'home.title': 'Derleniyorsa iki taraf da aynı dili konuşuyor.',
+  'home.title': 'Kontrol geçiyorsa iki taraf da aynı dili konuşuyor.',
   'home.lede':
     'vibe.js arayüzü ve sunucuyu tek bir sözleşmeden tipler; hepsi tek bir TypeScript paketinde. Bir alanın adını değiştir, derleyici iki taraftaki her kullanımı, şablonlar dahil, önüne koysun.',
   'home.tryIt': 'Tarayıcıda öğren',
@@ -385,7 +385,7 @@ const tr: Messages = {
   'chapter.App': 'Uygulama',
   'chapter.Data': 'Veri',
 
-  'title.home': 'vibe.js: derleniyorsa iki taraf da aynı dili konuşuyor',
+  'title.home': 'vibe.js: kontrol geçiyorsa iki taraf da aynı dili konuşuyor',
   'title.tutorial': 'Tarayıcıda öğren',
   'title.docs': 'Dokümanlar',
   'title.notFound': 'Sayfa bulunamadı',
@@ -430,7 +430,7 @@ const ar: Messages = {
   'home.brand': 'vibe.js',
   'home.identity':
     'نطاق npm هو <code>@usevibejs</code> وواجهة الأوامر <code>vibejs</code> — وليس monday.com Vibe.',
-  'home.title': 'إن نجح التجميع، فالواجهة والخادم على اتفاق.',
+  'home.title': 'إن نجح الفحص، فالواجهة والخادم على اتفاق.',
   'home.lede':
     'يستمد vibe.js أنواع الواجهة والخادم من عقد واحد، وكل ذلك في حزمة TypeScript واحدة. غيّر اسم حقل، فيدلّك المترجم على كل موضع يستخدمه في الطرفين، حتى داخل القوالب.',
   'home.tryIt': 'تعلّم في المتصفح',
@@ -576,7 +576,7 @@ const ar: Messages = {
   'chapter.App': 'التطبيق',
   'chapter.Data': 'البيانات',
 
-  'title.home': 'vibe.js: إن نجح التجميع، فالطرفان على اتفاق',
+  'title.home': 'vibe.js: إن نجح الفحص، فالطرفان على اتفاق',
   'title.tutorial': 'تعلّم في المتصفح',
   'title.docs': 'التوثيق',
   'title.notFound': 'الصفحة غير موجودة',
