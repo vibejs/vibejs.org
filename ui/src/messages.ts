@@ -137,6 +137,7 @@ const en = {
   'docs.loading': 'Loading',
   'docs.missingTitle': 'This page does not exist.',
   'docs.missingText': 'There is no docs page at <code>{path}</code>.',
+  'docs.failed': 'This page could not load. Check your connection, then reload it.',
   'docs.home': 'Go to the docs home',
   'docs.englishOnly':
     'This page is only in English. Guides, UI and server docs are localized; CLI reference and error codes are not yet.',
@@ -338,6 +339,7 @@ const tr: Messages = {
   'docs.loading': 'Yükleniyor',
   'docs.missingTitle': 'Böyle bir sayfa yok.',
   'docs.missingText': '<code>{path}</code> adresinde bir doküman sayfası yok.',
+  'docs.failed': 'Sayfa yüklenemedi. Bağlantını kontrol edip sayfayı yenile.',
   'docs.home': 'Dokümanların başına dön',
   'docs.englishOnly':
     'Bu sayfanın şimdilik yalnızca İngilizcesi var. Rehberler, arayüz ve sunucu çevrili; CLI başvurusu ve hata kodları henüz değil.',
@@ -530,6 +532,7 @@ const ar: Messages = {
   'docs.loading': 'جارٍ التحميل',
   'docs.missingTitle': 'هذه الصفحة غير موجودة.',
   'docs.missingText': 'لا توجد صفحة توثيق على <code>{path}</code>.',
+  'docs.failed': 'تعذّر تحميل الصفحة. تحقّق من اتصالك ثم أعد تحميلها.',
   'docs.home': 'العودة إلى بداية التوثيق',
   'docs.englishOnly':
     'هذه الصفحة بالإنجليزية فقط حاليًا. الأدلة وواجهة المستخدم والخادم مترجمة؛ مرجع سطر الأوامر ورموز الأخطاء ليست كذلك بعد.',
