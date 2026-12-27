@@ -32,8 +32,18 @@ Requires Node.js `^24.15.0 || >=26` and pnpm.
 
 The build is a folder of static files, `ui/dist`. The host must serve `/v0/ecosystem` from `v0/ecosystem.html`, answer unknown paths with status 404 and the nearest `404.html`, and follow `_redirects`. Both hosts below do.
 
-- **Cloudflare Workers:** `pnpm build`, then `wrangler deploy` with `wrangler.jsonc`.
+- **Cloudflare Workers:** `.github/workflows/deploy.yml` checks, builds and deploys every push to `main` with `wrangler.jsonc`. By hand: `pnpm build`, then `pnpm exec wrangler deploy`.
 - **Cloudflare Pages:** build command `pnpm build`, output directory `ui/dist`.
+
+The workflow needs one repository secret, `CLOUDFLARE_API_TOKEN`; without it the run fails before it builds anything. Create the token in the Cloudflare dashboard with these permissions:
+
+| Scope   | Permission       | Access | Limit it to                      |
+| ------- | ---------------- | ------ | -------------------------------- |
+| Account | Workers Scripts  | Edit   | the account that owns the Worker |
+| Account | Account Settings | Read   | the same account                 |
+| Zone    | Workers Routes   | Edit   | the zone `vibejs.org`            |
+
+No account id is needed: wrangler uses the only account the token can see. If the token can see more than one, add `account_id` to `wrangler.jsonc`.
 
 ## License
 
