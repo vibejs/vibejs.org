@@ -7,7 +7,7 @@ const STEPS = [
   { name: 'types', detail: '0 errors' },
   { name: 'lint', detail: '0 problems' },
   { name: 'format', detail: 'formatted' },
-  { name: 'tests', detail: '16 passed' },
+  { name: 'tests', detail: '3 passed' },
   { name: 'coverage', detail: '100% per file' },
 ];
 
