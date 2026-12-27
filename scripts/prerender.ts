@@ -1,5 +1,6 @@
-// Runs after `vite build`: writes one HTML file for each address in the sitemap, and the 404
-// pages, into ui/dist. Vite loads the site's own modules, so pages render as they do in the app.
+// Runs after `vite build`: writes one HTML file for each address in the sitemap, the 404 pages, and
+// the English docs as Markdown with their index /llms.txt, into ui/dist. Vite loads the site's own
+// modules, so pages render as they do in the app.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +35,7 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
 });
 try {
-  const { drawNotFound, drawPage, fileOf } = (await vite.ssrLoadModule(
+  const { drawNotFound, drawPage, fileOf, linkMarkdown, markdownOf } = (await vite.ssrLoadModule(
     '/src/prerender.ts',
   )) as typeof import('../ui/src/prerender.ts');
   for (const address of addresses) await write(fileOf(address), () => drawPage(address));
@@ -42,6 +43,13 @@ try {
   await write('404.html', () => drawNotFound('en'));
   await write('tr/404.html', () => drawNotFound('tr'));
   await write('ar/404.html', () => drawNotFound('ar'));
+  for (const address of addresses.filter((one) => one.startsWith('/v0/'))) {
+    const file = markdownOf(address);
+    const text = readFileSync(join(ui, '../content', file.slice('/v0'.length)), 'utf8');
+    writeFileSync(join(dist, file), linkMarkdown(text));
+  }
+  const index = linkMarkdown(readFileSync(join(dist, 'v0/llms.txt'), 'utf8'));
+  for (const file of ['llms.txt', 'v0/llms.txt']) writeFileSync(join(dist, file), index);
 } finally {
   await vite.close();
 }

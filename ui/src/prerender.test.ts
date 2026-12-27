@@ -4,7 +4,7 @@ import sitemap from '../public/sitemap.xml?raw';
 import wrangler from '../../wrangler.jsonc?raw';
 import { contentPath, findPage, pages } from './docs.ts';
 import { applyLocale, splitLocale, t } from './i18n.ts';
-import { drawNotFound, drawPage, fileOf } from './prerender.ts';
+import { drawNotFound, drawPage, fileOf, linkMarkdown, markdownOf } from './prerender.ts';
 
 const head = (selector: string, attribute = 'content') =>
   document.head.querySelector(selector)?.getAttribute(attribute);
@@ -77,6 +77,20 @@ it('names the file that a static host serves without a redirect', () => {
     '/v0/index.html',
     '/v0/ecosystem.html',
   ]);
+});
+
+it('links Markdown files for agents, and leaves other links alone', () => {
+  expect(['/v0/', '/v0/ui/', '/v0/ui/data'].map(markdownOf)).toEqual([
+    '/v0/index.md',
+    '/v0/ui/index.md',
+    '/v0/ui/data.md',
+  ]);
+  const site = 'https://vibejs.org';
+  expect(
+    linkMarkdown(`[a](${site}/v0/ui/data#cache) [b](${site}/v0/guides/migrating-to-0.2)`),
+  ).toBe(`[a](${site}/v0/ui/data.md#cache) [b](${site}/v0/guides/migrating-to-0.2.md)`);
+  const other = `[c](${site}/v0/llms-full.txt) [d](${site}/tutorial) [e](https://example.com/v0/x)`;
+  expect(linkMarkdown(other)).toBe(other);
 });
 
 it('draws a not-found page that has links but no address of its own', () => {

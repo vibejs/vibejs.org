@@ -85,6 +85,22 @@ export function loadPage(path: string, locale: Locale): Promise<DocModule> | und
   return load;
 }
 
+/**
+ * Fills the `{name}` parts of an error page. The link of a production error carries their values as
+ * its query. They are text, never HTML, and code examples stay as they are.
+ */
+export function fillValues(article: Element, query: Readonly<Record<string, unknown>>): void {
+  const texts = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode as Text;
+    if (text.parentElement!.closest('pre')) continue;
+    text.data = text.data.replace(/\{(\w+)\}/g, (part, name: string) => {
+      const value = Object.hasOwn(query, name) ? query[name] : part;
+      return typeof value === 'string' ? value : part;
+    });
+  }
+}
+
 /** The sidebar groups in a locale; links are site paths under `/v0`, without a locale prefix. */
 export function sidebar(locale: Locale): SidebarGroup[] {
   return index.sidebar.map((group) => {

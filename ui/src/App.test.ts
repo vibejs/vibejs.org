@@ -31,6 +31,15 @@ it('renders a docs page and its title', async () => {
   });
 });
 
+it('shows the values of an error link as text', async () => {
+  const { wrapper } = await render('/v0/errors/VIBE5206?key=%3Cimg%20src%3Dx%3E');
+  await vi.waitFor(() => expect(wrapper.get('.doc blockquote').text()).toContain('<img src=x>'), {
+    timeout: 10_000,
+  });
+  expect(wrapper.get('.doc').text()).not.toContain('{key}');
+  expect(wrapper.find('.doc img').exists()).toBe(false);
+});
+
 it('shows a not-found page for unknown paths', async () => {
   const { wrapper } = await render('/nope');
   expect(wrapper.get('h1').text()).toBe('This page does not exist.');
